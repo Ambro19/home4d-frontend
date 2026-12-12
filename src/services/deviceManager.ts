@@ -1,0 +1,5 @@
+import * as Haptics from 'expo-haptics';
+import {Device,Effect} from '../types';
+import {intensityMultiplier} from '../utils/time';
+export class DeviceManager{async execute(effect:Effect,devices:Device[],level:string,opts:{waterEnabled:boolean;strobeEnabled:boolean}){if(effect.type==='mist'&&!opts.waterEnabled)return;if(effect.type==='strobe'&&!opts.strobeEnabled)return;const scaled=Math.round(effect.intensity*intensityMultiplier(level));const device=devices.find(d=>d.type===effect.deviceType);if(!device?.isConnected)return;if(effect.deviceType==='controller'||effect.deviceType==='speaker'){if(scaled>70)await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);else if(scaled>40)await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);else await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);}console.log(`[Device] ${effect.type} -> ${device.name} @ ${scaled}%`);}async testDevice(d:Device){await Haptics.selectionAsync();return {success:true,deviceId:d.id};}}
+export const deviceManager=new DeviceManager();

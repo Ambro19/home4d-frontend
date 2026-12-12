@@ -1,0 +1,6 @@
+import React from 'react';
+import {View,Text,TouchableOpacity,StyleSheet,Switch} from 'react-native';
+import {Device} from '../types';
+import {colors,spacing,radius} from '../constants/theme';
+export function DeviceCard({device,testing,onTest,onToggle}:{device:Device;testing:boolean;onTest:()=>void;onToggle:()=>void}){return <View style={s.card}><View style={s.row}><View><Text style={s.name}>{device.name}</Text><Text style={s.sub}>{device.type} - {device.provider} - {device.isConnected?'Connected':'Not connected'}</Text></View><Switch value={device.isConnected} onValueChange={onToggle}/></View><TouchableOpacity onPress={onTest} style={s.test}><Text style={s.testText}>{testing?'Testing...':'Test Device'}</Text></TouchableOpacity></View>;}
+const s=StyleSheet.create({card:{backgroundColor:colors.surface,borderRadius:radius.md,padding:spacing.md,marginBottom:12,borderWidth:1,borderColor:colors.border},row:{flexDirection:'row',justifyContent:'space-between',alignItems:'center'},name:{color:colors.text,fontWeight:'800',fontSize:16},sub:{color:colors.muted,fontSize:12,marginTop:2},test:{marginTop:12,backgroundColor:colors.surface2,padding:10,borderRadius:10,alignItems:'center'},testText:{color:colors.cyan,fontWeight:'700'}});

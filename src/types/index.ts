@@ -1,0 +1,9 @@
+export type Intensity='chill'|'normal'|'full';
+export type EffectType='wind'|'light'|'bass'|'mist'|'strobe';
+export type DeviceType='fan'|'lights'|'speaker'|'controller'|'mister';
+export type Provider='hue'|'alexa'|'google'|'matter'|'local'|'simulated';
+export interface Effect{id:string;timelineId:string;type:EffectType;startTimeMs:number;durationMs:number;intensity:number;deviceType:DeviceType;label?:string;}
+export interface Timeline{id:string;movieId:string;title:string;durationMs:number;creatorId:string;creatorName:string;isPublic:boolean;rating:number;downloads:number;effects:Effect[];createdAt:string;}
+export interface Device{id:string;roomId:string;type:DeviceType;provider:Provider;name:string;externalId?:string;isConnected:boolean;capabilities:string[];lastTestedAt?:string;}
+export interface Room{id:string;userId:string;name:string;devices:Device[];calibrationDelayMs:number;fanPower:number;waterEnabled:boolean;strobeEnabled:boolean;createdAt:string;}
+export interface Movie{id:string;title:string;durationMs:number;genre:string;progress?:number;}

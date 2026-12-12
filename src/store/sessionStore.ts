@@ -1,0 +1,5 @@
+import {create} from 'zustand';
+import {Intensity,Timeline,Room} from '../types';
+import {mockRoom,mockTimeline} from '../utils/mockData';
+interface S{intensity:Intensity;isPlaying:boolean;elapsedMs:number;activeTimeline:Timeline|null;room:Room;waterEnabled:boolean;strobeEnabled:boolean;setIntensity:(v:Intensity)=>void;setPlaying:(v:boolean)=>void;setElapsed:(v:number)=>void;setTimeline:(t:Timeline)=>void;setRoom:(r:Room)=>void;toggleWater:()=>void;toggleStrobe:()=>void;reset:()=>void;}
+export const useSessionStore=create<S>((set)=>({intensity:'normal',isPlaying:false,elapsedMs:0,activeTimeline:mockTimeline,room:mockRoom,waterEnabled:false,strobeEnabled:false,setIntensity:(intensity)=>set({intensity}),setPlaying:(isPlaying)=>set({isPlaying}),setElapsed:(elapsedMs)=>set({elapsedMs}),setTimeline:(activeTimeline)=>set({activeTimeline}),setRoom:(room)=>set({room}),toggleWater:()=>set((s)=>({waterEnabled:!s.waterEnabled})),toggleStrobe:()=>set((s)=>({strobeEnabled:!s.strobeEnabled})),reset:()=>set({isPlaying:false,elapsedMs:0})}));

@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Home4D",
+    "slug": "home4d",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "home4d",
+    "userInterfaceStyle": "dark"
+  }
+}
