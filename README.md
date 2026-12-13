@@ -1,4 +1,4 @@
-![Home4D Logo](assets/logo.png)
+<img src="assets/logo.png" width="200" alt="Home4D Logo" />
 
 # Home4D — Home 4D Cinema
 
