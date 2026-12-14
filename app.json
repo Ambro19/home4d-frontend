@@ -4,7 +4,27 @@
     "slug": "home4d",
     "version": "0.1.0",
     "orientation": "portrait",
+    "icon": "./assets/icon.png",
     "scheme": "home4d",
-    "userInterfaceStyle": "dark"
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0F14"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ambro19.home4d"
+    },
+    "android": {
+      "package": "com.ambro19.home4d",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0A0F14"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
   }
 }
